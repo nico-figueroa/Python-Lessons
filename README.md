@@ -30,10 +30,9 @@ Each notebook demonstrates data processing, analysis, visualization, and structu
 * ![Data Analysis](https://img.shields.io/badge/Data%20Analysis-blue)
 * ![Network Analysis](https://img.shields.io/badge/Network%20Analysis-green)
 * ![Learning](https://img.shields.io/badge/Python-Learning-blue)
-
-* Visualization
-* APIs
-* Environment management
+* ![Visualization](https://img.shields.io/badge/Visualization-FF6F00?logo=plotly&logoColor=white)
+* ![APIs](https://img.shields.io/badge/APIs-0052CC?logo=api&logoColor=white)
+* ![Environment Management](https://img.shields.io/badge/Environment%20Management-4B8BBE?logo=python&logoColor=white)
 
 ## 📨 Contact
 * Name: Nicolas Figueroa
