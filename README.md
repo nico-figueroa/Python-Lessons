@@ -1,10 +1,11 @@
-# 🐍 Python Lessons
+# 🐍 Python ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white) Lessons
 A collection of Python exercises, university assignments, and personal learning projects. This repository reflects my progression in Python fundamentals, data analysis, notebook workflows, and structured problem‑solving — sometimes independently, sometimes assisted by AI systems like Copilot.
 
 ## 📘 About This Repository
 These lessons demonstrate my ability to work with Python, Jupyter Notebooks, data structures, analysis techniques, and visualization tools. Some notebooks follow strict academic instructions from UW coursework, while others include personal exploration or refactoring.
 
 All licenses and academic guidelines are respected and referenced when appropriate. Contents may be reused under an open license.
+![License: BSD 3-Clause](https://img.shields.io/badge/License-BSD%203--Clause-orange)
 
 ## 📂 Main Projects
 
@@ -24,10 +25,12 @@ Each notebook demonstrates data processing, analysis, visualization, and structu
 
 ## 🛠️ Technologies Practiced
 
-* Python
-* Jupyter Notebooks
-* Data analysis
-* Network analysis
+* ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
+* ![Jupyter](https://img.shields.io/badge/Jupyter-F37626?logo=jupyter&logoColor=white)
+* ![Data Analysis](https://img.shields.io/badge/Data%20Analysis-blue)
+* ![Network Analysis](https://img.shields.io/badge/Network%20Analysis-green)
+* ![Learning](https://img.shields.io/badge/Python-Learning-blue)
+
 * Visualization
 * APIs
 * Environment management
