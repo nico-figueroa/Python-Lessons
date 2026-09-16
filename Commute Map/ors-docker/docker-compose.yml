@@ -1,0 +1,18 @@
+services:
+  ors-app:
+    image: openrouteservice/openrouteservice:latest
+    container_name: ors-app
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./graphs:/home/ors/graphs
+      - ./elevation_cache:/home/ors/elevation_cache
+      - ./config/ors-config.yml:/home/ors/ors-config.yml
+      - ./data/puget-sound.osm.pbf:/home/ors/files/puget-sound.osm.pbf
+      - ./logs:/home/ors/logs
+    environment:
+      - REBUILD_GRAPHS=False
+      - ORS_CONFIG_LOCATION=/home/ors/ors-config.yml
+      - XMS=1g
+      - XMX=3g
+    restart: unless-stopped

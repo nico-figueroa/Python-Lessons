@@ -1,0 +1,22 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /ors
+
+logging:
+  level:
+    root: INFO
+    com.graphhopper: DEBUG
+    org.heigit: DEBUG
+
+ors:
+  engine:
+    profile_default:
+      build:
+        source_file: /home/ors/files/puget-sound.osm.pbf
+        elevation: false
+    profiles:
+      driving-car:
+        enabled: true
+      foot-walking:
+        enabled: true
