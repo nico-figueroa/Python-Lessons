@@ -1,4 +1,4 @@
-from Data_structures.node import Node
+from node import Node
 
 class DoublyLinkedList:
   def __init__(self):

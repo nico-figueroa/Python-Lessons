@@ -1,4 +1,4 @@
-from Data_structures.node import Node
+from node import Node
 
 # Create your LinkedList class below:
 class LinkedList:
