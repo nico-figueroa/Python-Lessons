@@ -1,12 +1,13 @@
-from typing import Any
+class _DeletedSlot:
+    pass
 
-DELETED = object()
+DELETED = _DeletedSlot()
 
 class HashMap:
 
     def __init__(self, array_size):
         self.array_size = array_size
-        self.array: list[Any] = [None for item in range(array_size)]
+        self.array: list[list | _DeletedSlot | None] = [None for item in range(array_size)]
 
 
     def hash(self, key, count_collisions=0):
@@ -36,7 +37,7 @@ class HashMap:
                 return array_index
 
             # Previously deleted slot
-            if current_value is DELETED:
+            if isinstance(current_value, _DeletedSlot):
                 if for_insert and first_deleted is None:
                     first_deleted = array_index
                 continue
@@ -72,7 +73,7 @@ class HashMap:
 
         current_value = self.array[array_index]
 
-        if current_value is None or current_value is DELETED:
+        if current_value is None or isinstance(current_value, _DeletedSlot):
             return None
 
         return current_value[1]
@@ -87,7 +88,7 @@ class HashMap:
 
         current_value = self.array[array_index]
 
-        if current_value is None or current_value is DELETED:
+        if current_value is None or isinstance(current_value, _DeletedSlot):
             return False
 
         self.array[array_index] = DELETED

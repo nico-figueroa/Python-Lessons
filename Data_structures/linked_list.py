@@ -24,7 +24,7 @@ class LinkedList:
 
   def remove_node(self, value_to_remove):
     current_node = self.get_head_node()
-    if current_node.get_value() == value_to_remove:
+    if current_node and current_node.get_value() == value_to_remove:
       self.head_node = current_node.get_next_node()
     else:
       while current_node:
@@ -106,17 +106,17 @@ class LinkedList:
     return slow
 
 # Example usage of the LinkedList class:
-ll = LinkedList(5)
-ll.insert_beginning(70)
-ll.insert_beginning(5675)
-ll.insert_beginning(90)
-print(ll.stringify_list())
-ll.remove_node(90)
-print(ll.stringify_list())
+# ll = LinkedList(5)
+# ll.insert_beginning(70)
+# ll.insert_beginning(5675)
+# ll.insert_beginning(90)
+# print(ll.stringify_list())
+# ll.remove_node(90)
+# print(ll.stringify_list())
 
-for i in range(10):
-  ll.insert_beginning(i)
+# for i in range(10):
+#   ll.insert_beginning(i)
 
-print(ll.stringify_list())
-ll.swap_nodes(9, 5)
-print(ll.stringify_list())
+# print(ll.stringify_list())
+# ll.swap_nodes(9, 5)
+# print(ll.stringify_list())
