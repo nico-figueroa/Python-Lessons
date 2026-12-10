@@ -30,7 +30,7 @@ def classify_text(text: str) -> str:
     """
 
     response = client.chat.completions.create(
-        model="gpt-4o-mini",
+        model="gpt-6-luna",
         temperature=0,
         messages=[
             {"role": "system", "content": policy},
@@ -40,8 +40,7 @@ def classify_text(text: str) -> str:
 
     )
 
-    return response.choices[0].message.content.strip()
-
+    return (response.choices[0].message.content or "").strip()
 
 # -----------------------------
 # User Prompt Interface

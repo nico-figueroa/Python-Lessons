@@ -25,7 +25,7 @@ An interactive multimodal commute isochrone map for the Puget Sound region, buil
 * Includes a self-hosted [OpenRouteService Docker setup](Commute%20Map/ors-docker/) (regional OSM extract, no elevation lookups) so isochrone requests aren't limited by the public API's daily quota.
 * Caches every fetched isochrone to disk (`isochrone_cache.json`) so re-running the script doesn't re-spend API quota on data already retrieved.
 
-### Data Structures
+### Codecademy Data Structures
 Exercises on typical data structure algorithms.
 
 ## 📚 Learning Sources

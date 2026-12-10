@@ -4,18 +4,30 @@
 
 import os
 import re
+from itertools import combinations
+
 import pandas as pd
 from pdfminer.high_level import extract_text
-from itertools import combinations
 
 CARPETA = r"C:\\Users\\nitem\\BAC Historical"
 SALIDA = "bac_consolidado.xlsx"
 
 MESES = {
-    "ENE": "01", "FEB": "02", "MAR": "03", "ABR": "04",
-    "MAY": "05", "JUN": "06", "JUL": "07", "AGO": "08",
-    "SET": "09", "SEP": "09", "OCT": "10", "NOV": "11", "DIC": "12"
+    "ENE": "01",
+    "FEB": "02",
+    "MAR": "03",
+    "ABR": "04",
+    "MAY": "05",
+    "JUN": "06",
+    "JUL": "07",
+    "AGO": "08",
+    "SET": "09",
+    "SEP": "09",
+    "OCT": "10",
+    "NOV": "11",
+    "DIC": "12",
 }
+
 
 def extraer_ano(texto):
     # Extract ANY date-like token anywhere in the PDF
@@ -24,6 +36,7 @@ def extraer_ano(texto):
         return None
     # Corte date is ALWAYS the last date in the PDF
     return "20" + matches[-1][2]
+
 
 def procesar_pdf(ruta):
     texto = extract_text(ruta)
@@ -39,7 +52,7 @@ def procesar_pdf(ruta):
     # -------------------------
     i_ref = lineas.index("NO. REFERENCIA") + 1
     ref_index = i_ref
-    refs=[]
+    refs = []
     while ref_index < len(lineas) and lineas[ref_index].isdecimal():
         refs.append(lineas[ref_index])
         ref_index += 1
@@ -58,10 +71,18 @@ def procesar_pdf(ruta):
     # 3. CONCEPTS BLOCK
     # Concepts appear AFTER the FECHA block and BEFORE CERTAIN WORDS
     # -------------------------
-    i_concepto = lineas.index("FECHA")+1
-    f_concepto = lineas.index("SERVICIO AL CLIENTE")-1
+    i_concepto = lineas.index("FECHA") + 1
+    f_concepto = lineas.index("SERVICIO AL CLIENTE") - 1
     conceptos = lineas[i_concepto:f_concepto]
-    conceptos = [c for c in conceptos if c not in ("CONCEPTO", "DÉBITOS", "CRÉDITOS", "SALDO AL CORTE","ÚLTIMA LÍNEA") and c not in fechas and c[0].isdecimal() == False and c[0] != '.']
+    conceptos = [
+        c
+        for c in conceptos
+        if c
+        not in ("CONCEPTO", "DÉBITOS", "CRÉDITOS", "SALDO AL CORTE", "ÚLTIMA LÍNEA")
+        and c not in fechas
+        and c[0].isdecimal() == False
+        and c[0] != "."
+    ]
 
     # -----------------------------
     # 4. Locate CUADRO RESUMEN block
@@ -92,7 +113,6 @@ def procesar_pdf(ruta):
     numeric_candidates = []
 
     for i, line in enumerate(resumen_block):
-
         # Debit/Credit quantities (two TOTAL lines)
         if line.upper() == "TOTAL" and i + 1 < len(resumen_block):
             nxt = resumen_block[i + 1]
@@ -109,9 +129,8 @@ def procesar_pdf(ruta):
             found_saldo_fecha = True
 
         # After both labels appear, collect numeric values
-        if found_saldo_anterior and found_saldo_fecha:
-            if re.match(r"^\d{1,3}(?:,\d{3})*\.\d{2}$", line):
-                numeric_candidates.append(float(line.replace(",", "")))
+        if found_saldo_anterior and found_saldo_fecha and re.match(r"^\d{1,3}(?:,\d{3})*\.\d{2}$", line):
+            numeric_candidates.append(float(line.replace(",", "")))
 
     if debit_qty is None or credit_qty is None:
         raise ValueError("Could not determine debit/credit quantities.")
@@ -138,16 +157,18 @@ def procesar_pdf(ruta):
     table_end = None
     for i, line in enumerate(lineas):
         if line.upper() == "SERVICIO AL CLIENTE":
-            table_end = i-1
+            table_end = i - 1
             break
 
     if table_end is None:
-        raise ValueError("Could not locate transaction table end (SERVICIO AL CLIENTE).")
+        raise ValueError(
+            "Could not locate transaction table end (SERVICIO AL CLIENTE)."
+        )
 
     # Structural patterns
     amount_pattern = re.compile(r"^\d{1,3}(?:,\d{1,3})*\.\d{2}$|^\.\d{2}$")
-    #reference_pattern = re.compile(r"^\d{9}$")
-    #date_pattern = re.compile(r"^[A-Z]{3}/\d{2}$")  # e.g., FEB/28
+    # reference_pattern = re.compile(r"^\d{9}$")
+    # date_pattern = re.compile(r"^[A-Z]{3}/\d{2}$")  # e.g., FEB/28
 
     table_block = lineas[table_start:table_end]
 
@@ -160,7 +181,7 @@ def procesar_pdf(ruta):
             if line.startswith("."):
                 amounts.append(float("0" + line))
             else:
-                amounts.append(float(line.replace(",","")))
+                amounts.append(float(line.replace(",", "")))
 
     if len(amounts) != debit_qty + credit_qty:
         raise ValueError(
@@ -183,12 +204,11 @@ def procesar_pdf(ruta):
             result = []
             for i, amt in enumerate(amounts):
                 kind = "DEBITO" if i in debit_indices else "CREDITO"
-                if kind == 'DEBITO':
+                if kind == "DEBITO":
                     debitos.append(amt)
                 else:
                     creditos.append(amt)
                 result.append((amt, kind))
-
 
     # -------------------------
     # 9. PAD ALL LISTS TO MATCH NUMBER OF REFERENCES
@@ -207,8 +227,8 @@ def procesar_pdf(ruta):
 
     deb_i = 0
     cre_i = 0
-    cuenta = "C"+lineas[1].strip("Cuenta IBAN:")
-    
+    cuenta = "C" + lineas[1].strip("Cuenta IBAN:")
+
     for i in range(n):
         ref = refs[i]
         fecha_raw = fechas[i]
@@ -222,30 +242,37 @@ def procesar_pdf(ruta):
         cre = 0.0
         c = concepto.upper()
 
-        if deb_i < len(debitos) and ("PAGO" in c or "SINPE" in c or "RETIRO" in c or "COBRO" in c):
+        if deb_i < len(debitos) and (
+            "PAGO" in c or "SINPE" in c or "RETIRO" in c or "COBRO" in c
+        ):
             deb = float(debitos[deb_i])
             deb_i += 1
-            registros.append({
-                "cuenta": cuenta,
-                "referencia": ref,
-                "fecha": fecha,
-                "concepto": concepto,
-                "debito": deb,
-                "credito": 0
-            })
+            registros.append(
+                {
+                    "cuenta": cuenta,
+                    "referencia": ref,
+                    "fecha": fecha,
+                    "concepto": concepto,
+                    "debito": deb,
+                    "credito": 0,
+                }
+            )
         elif cre_i < len(creditos):
             cre = float(creditos[cre_i])
             cre_i += 1
-            registros.append({
-                "cuenta": cuenta,
-                "referencia": ref,
-                "fecha": fecha,
-                "concepto": concepto,
-                "debito": 0,
-                "credito": cre
-            })
+            registros.append(
+                {
+                    "cuenta": cuenta,
+                    "referencia": ref,
+                    "fecha": fecha,
+                    "concepto": concepto,
+                    "debito": 0,
+                    "credito": cre,
+                }
+            )
 
     return registros
+
 
 # -------------------------
 # PROCESS ALL PDFs
