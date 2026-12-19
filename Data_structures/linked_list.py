@@ -1,5 +1,6 @@
 from node import Node
 
+
 # Create your LinkedList class below:
 class LinkedList:
   def __init__(self, value=None):

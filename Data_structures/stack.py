@@ -1,5 +1,6 @@
 from node import Node
 
+
 class Stack:
   def __init__(self, limit=1000, item_name=None):
     self.top_item = None
@@ -13,9 +14,9 @@ class Stack:
       item.set_next_node(self.top_item)
       self.top_item = item
       self.size += 1
-      print("Adding {} to the {}'s stack!".format(value, self.item_name))
+      print(f"Adding {value} to the {self.item_name}'s stack!")
     else:
-      print("No room for {} in the {}'s stack!".format(value, self.item_name))
+      print(f"No room for {value} in the {self.item_name}'s stack!")
 
   def pop(self):
     if not self.is_empty():
@@ -23,14 +24,14 @@ class Stack:
       if item_to_remove is not None:
         self.top_item = item_to_remove.get_next_node()
         self.size -= 1
-        print("Delivering " + item_to_remove.get_value() + " from the " + str(self.item_name) + "'s stack!")
+        print(f"Delivering {item_to_remove.get_value()} from the {self.item_name}'s stack!")
         return item_to_remove.get_value()
-    print("All out of " + str(self.item_name) + "'s stack!")
+    print(f"All out of {self.item_name}'s stack!")
 
   def peek(self):
     if not self.is_empty() and self.top_item is not None:
       return self.top_item.get_value()
-    print("Nothing to see here!")
+    print(f"Nothing to see in the {self.item_name}'s stack!")
 
   def has_space(self):
     return self.limit > self.size
@@ -54,7 +55,7 @@ class Stack:
       print_list.append(pointer.get_value())
       pointer = pointer.get_next_node()
     print_list.reverse()
-    print("{0} Stack: {1}".format(self.get_item_name(), print_list))
+    print(f"{self.get_item_name()} Stack: {print_list}")
   
 # Defining an empty pizza stack
 pizza_stack = Stack(6, "pizza")
