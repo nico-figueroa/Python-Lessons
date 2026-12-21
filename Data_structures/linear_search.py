@@ -11,7 +11,7 @@ def linear_search(search_list, target_value):
   if matches:
     return matches
   else: 
-    raise ValueError("{0} not in list".format(target_value))
+    raise ValueError(f"{target_value} not in list")
 
 #Function call
 tour_stops = linear_search(tour_locations, target_city)
